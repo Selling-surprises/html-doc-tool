@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "platform": "meoo",
+  "exportDate": "2026-12-13T16:35:10.468Z",
+  "projectType": "create-desktop",
+  "framework": "react",
+  "builder": "vite",
+  "sourceProjectId": "lhvzlbx40xe5",
+  "runtimeStrategy": "mise",
+  "signature": "4838af8ab84049e8ed16bbedf437e4052145c13081a28dbf858d587513c06920"
+}
