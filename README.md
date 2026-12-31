@@ -1,3 +1,22 @@
+# HTML说明文档制作工具 | HTML Documentation Builder
+
+**中文**：一款在线说明文档制作工具，支持富文本编辑、表格、代码块、目录（TOC）、图片/音视频等多媒体内容，可将文档导出为 HTML / DOCX 等格式，轻松制作精美的产品说明、教程与使用手册。
+
+**English**: An online documentation builder with rich-text editing, tables, code blocks, table of contents, and media support. Export polished docs to HTML / DOCX — perfect for product guides, tutorials and manuals.
+
+**技术栈 / Tech Stack**：React + Vite + Tailwind CSS + TipTap + Supabase
+
+**在线使用 / Live Demo**：https://selling-surprises.github.io/html-doc-tool/
+
+## 快速开始 / Quick Start
+
+```bash
+pnpm install
+pnpm dev
+```
+
+---
+
 # Meoo 项目开发指南
 
 本项目从 [Meoo](https://meoo.space) 平台导出，修改后可重新导入。
