@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import routes from './routes';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
@@ -8,6 +8,10 @@ import { Toaster } from '@/components/ui/sonner';
 // import { AuthProvider, RequireAuth } from 'miaoda-auth-react';
 // import { supabase } from 'supabase-js';
 // import Header from '@/components/common/Header';
+
+// 静态单文件构建（VITE_STATIC_BUILD=1）使用 HashRouter，适配本地 file:// 与任意子路径部署
+const RouterComponent = import.meta.env.VITE_STATIC_BUILD ? HashRouter : BrowserRouter;
+const routerBasename = import.meta.env.VITE_STATIC_BUILD ? undefined : import.meta.env.BASE_URL;
 
 function App() {
 {/*
@@ -31,7 +35,7 @@ function App() {
     //       </Routes>
     //     </RequireAuth>
     //   </AuthProvider>
-    // </Router>
+    // </RouterComponent>
 
     // IMPORTANT:
     // - AuthProvider must be INSIDE Router (it uses useNavigate)
@@ -41,7 +45,7 @@ function App() {
 */}
   return (
     <ErrorBoundary>
-      <Router basename={import.meta.env.BASE_URL}>
+      <RouterComponent basename={routerBasename}>
         <div className="flex flex-col min-h-screen">
           <main className="flex-grow">
             <Routes>
@@ -57,7 +61,7 @@ function App() {
           </main>
         </div>
         <Toaster />
-      </Router>
+      </RouterComponent>
     </ErrorBoundary>
   );
 }
