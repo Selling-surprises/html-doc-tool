@@ -1,44 +1,66 @@
 # HTML说明文档制作工具 | HTML Documentation Builder
 
-**中文**：一款在线说明文档制作工具，支持富文本编辑、表格、代码块、目录（TOC）、图片/音视频等多媒体内容，可将文档导出为 HTML / DOCX 等格式，轻松制作精美的产品说明、教程与使用手册。
+**中文**：一款开箱即用的在线说明文档制作工具。内置功能丰富的可视化编辑器，支持段落排版、表格、代码块、目录（TOC）、图片 / 音视频、链接卡片等内容，可一键导出为 HTML / DOCX 等格式，轻松制作精美的产品说明、教程与使用手册。
 
-**English**: An online documentation builder with rich-text editing, tables, code blocks, table of contents, and media support. Export polished docs to HTML / DOCX — perfect for product guides, tutorials and manuals.
+**English**: An out-of-the-box online documentation builder. Comes with a full-featured visual editor supporting rich text, tables, code blocks, table of contents, images / audio / video and link cards, with one-click export to HTML / DOCX — perfect for product guides, tutorials and manuals.
 
 **技术栈 / Tech Stack**：React + Vite + Tailwind CSS + TipTap + Supabase
 
-**在线使用 / Live Demo**：https://selling-surprises.github.io/html-doc-tool/
+## ✨ 功能特性 / Features
 
-## 快速开始 / Quick Start
+- **📝 富文本编辑 / Rich-text editing**：标题、段落、列表、引用、加粗 / 斜体、上下标、分割线、特殊字符、查找替换、段落样式面板
+- **🧩 内容块 / Content blocks**：代码块（多语言高亮 + 复制按钮）、链接卡片、附件、二维码、玻璃拟态卡片
+- **📊 增强表格 / Enhanced tables**：行列增删、合并 / 拆分单元格、表头设置、悬浮工具栏、右键菜单操作
+- **🖼️ 多媒体 / Media**：图片上传与预览、音频 / 视频（支持自动播放设置）、设置面板统一管理
+- **📑 目录导航 / TOC**：根据标题层级自动生成目录，点击快速跳转定位
+- **📤 多格式导出 / Export**：导出独立 HTML 文件，或借助内置转换能力导出 Word（DOCX）文档
+- **⬇️ 多格式导入 / Import**：支持导入 Markdown、HTML 内容
+- **🎨 主题外观 / Theming**：明暗主题切换、字体与排版自定义、移动端适配
+- **☁️ 云端可选 / Optional cloud**：接入 Supabase 后可使用云端图片存储等在线能力（不配置也不影响本地核心功能）
+
+## 🌐 在线使用 / Live Demo
+
+**https://selling-surprises.github.io/html-doc-tool/**
+
+无需安装，打开即用（数据保存在浏览器本地，云端功能需配置 Supabase）。
+
+## 💻 本地部署 / Local Deployment
+
+### 方式一：Windows 一键启动（推荐 / Recommended）
+
+1. 安装 [Node.js](https://nodejs.org/zh-cn/download)（18 及以上版本）
+2. 下载本仓库，双击根目录下的 **`start.bat`**
+3. 按菜单选择：
+   - **1、本机启动服务**：在 `127.0.0.1` 启动，仅本机可访问，自动打开浏览器
+   - **2、局域网启动服务**：自动检测本机局域网 IP 启动，同一网络下的其他设备（手机 / 平板 / 电脑）可通过 `http://你的IP:端口` 访问
+   - **3、停止服务**：结束所有 Node 服务进程
+   - **0、退出**
+
+首次运行会自动使用 npmmirror 国内镜像安装依赖，端口每次随机生成（避开常用端口），无需手动配置。
+
+### 方式二：命令行启动 / Manual (CLI)
 
 ```bash
+# 安装依赖（需 Node.js 18+，建议启用 pnpm）
 pnpm install
+
+# 启动开发服务器
 pnpm dev
 ```
 
----
+浏览器访问 **http://localhost:3015**
 
-# Meoo 项目开发指南
-
-本项目从 [Meoo](https://meoo.space) 平台导出，修改后可重新导入。
-以下规则确保项目能被平台正确识别和恢复，请在使用本地 AI 工具（Cursor / Copilot / Claude Code 等）开发时遵守。
-
-## 启动项目
+### 生产构建 / Production Build
 
 ```bash
-pnpm install
-pnpm dev
+pnpm build     # 构建产物输出到 dist/ 目录，可部署到任意静态服务器
 ```
 
-开发服务器端口：**3015**（`http://localhost:3015`）
+### 云端功能配置（可选）/ Optional Cloud Setup
 
-## 开发约束
+如需启用云端图片存储等在线能力，在项目根目录创建 `.env` 文件：
 
-- **技术栈**：react + vite，不要更换框架或构建工具（如切换为 Angular / Svelte），否则导入时会被拒绝
-- **不要删除以下文件**：`meoo-manifest.json`、`meoo-cloud-snapshot.json`（重新导入时需要；同名隐藏文件为平台兼容副本）
-
-## 导入回平台
-
-1. 将项目打包为 ZIP（排除 `node_modules`、`.git`、`dist` 目录）
-2. 在 Meoo 首页点击输入框的「+」→「导入项目」
-3. 上传 ZIP → 平台自动验证 → 创建新项目
-
+```env
+VITE_SUPABASE_URL=你的 Supabase 项目地址
+VITE_SUPABASE_ANON_KEY=你的 Supabase Anon Key
+```
